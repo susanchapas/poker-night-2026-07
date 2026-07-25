@@ -3,7 +3,7 @@
 
 ---
 
-### THEME
+### ORIGIN
 
 **A one-night kitchen**
 
@@ -37,6 +37,8 @@ Tofu · Soy · Gochugaru · Garlic · Sesame
 *The one everyone reaches for. Served hot, always.*
 Sweet corn · Mozzarella · Scallion
 
+**To Graze**
+
 **파전 · Pajeon** — Scallion Pancake
 *Cut into wedges, made for dipping into the stew.*
 Scallion · Golden batter
@@ -45,7 +47,6 @@ Scallion · Golden batter
 *Rolled the day before, crisped just before the first hand.*
 Cabbage · Carrot · Shiitake · Glass noodle · Sesame
 
-**To Graze**
 Honey-roasted peanuts · Tempeh chips · Roasted seasoned shiitake · Seaweed snacks · Kimchi
 
 ---

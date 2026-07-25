@@ -350,7 +350,7 @@ body::before{
   transform:translate(-50%,-50%) rotate(45deg);
 }
 
-/* ── Prose (Theme panel) ──────────────────────────── */
+/* ── Prose (Origin panel) ──────────────────────────── */
 
 .prose p{
   margin:0 0 var(--s-md);
@@ -460,34 +460,99 @@ body::before{
   margin-top:var(--s-sm);
 }
 
-/* ── Graze block ──────────────────────────────────── */
+/* ── To Graze — set as a hwatu card ───────────────── */
+/* Stays red in both themes; a card is an object, not a surface. */
 
 .graze{
-  margin-top:var(--s-xl);
-  padding:var(--s-lg) var(--s-md);
-  background:var(--ground-2);
-  border-top:1px solid var(--accent-lift);
-  text-align:center;
+  --card-ground:#5E1024;
+  --card-ink:#F4EBDA;
+  --card-ink-dim:rgba(244,235,218,.76);
+  --card-ink-faint:rgba(244,235,218,.62);
+  --card-line:rgba(244,235,218,.32);
+
+  position:relative;
+  margin:var(--s-2xl) auto 0;
+  max-width:15.5rem;
+  padding:var(--s-xl) var(--s-md);
+  background:var(--card-ground);
+  border-radius:14px;
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.75);
+  overflow:hidden;
 }
+
+/* woven card stock */
+.graze::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(45deg,rgba(244,235,218,.05) 0 1px,transparent 1px 8px),
+    repeating-linear-gradient(-45deg,rgba(244,235,218,.05) 0 1px,transparent 1px 8px);
+}
+
+/* the keyline every hwatu card carries */
+.graze::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  z-index:2;
+  pointer-events:none;
+  border:1px solid var(--card-line);
+  border-radius:7px;
+}
+
+.graze > *{position:relative;z-index:1}
 
 .graze-label{
   font-family:var(--f-display);
   font-weight:400;
   font-size:.9375rem;
-  letter-spacing:.14em;
-  text-indent:.14em;
-  color:var(--type);
-  margin:0 0 var(--s-sm);
+  letter-spacing:.28em;
+  text-indent:.28em;
+  text-transform:uppercase;
+  text-align:center;
+  color:var(--card-ink);
+  margin:0;
 }
 
+.graze-mark{
+  display:block;
+  width:3.25rem;
+  height:1px;
+  margin:var(--s-md) auto var(--s-lg);
+  background:var(--card-line);
+}
+
+.graze-mark::after{
+  content:"";
+  display:block;
+  width:5px;
+  height:5px;
+  margin:-2px auto 0;
+  background:var(--card-ink);
+  transform:rotate(45deg);
+}
+
+.graze .dish-kr,
+.graze .dish-lead,
+.graze .dish-name,
+.graze .dish-en{color:var(--card-ink)}
+
+.graze .dish-note{color:var(--card-ink-dim)}
+.graze .dish-ing{color:var(--card-ink-faint)}
+.graze .dish + .dish::before{background:var(--card-line)}
+
 .graze-list{
+  margin:0;
   font-size:.6875rem;
   font-weight:400;
   letter-spacing:.16em;
   text-transform:uppercase;
   line-height:2;
-  color:var(--accent-text);
-  margin:0;
+  text-align:center;
+  color:var(--card-ink-faint);
 }
 
 /* ── Drinks ───────────────────────────────────────── */
@@ -585,7 +650,7 @@ body::before{
     <p class="tagline">A Korean supper for six, served the way the cards fall.</p>
 
     <div class="tabs" role="tablist" aria-label="Menu sections">
-      <button class="tab" role="tab" id="tab-theme" aria-controls="panel-theme" aria-selected="true" type="button">Origin</button>
+      <button class="tab" role="tab" id="tab-origin" aria-controls="panel-origin" aria-selected="true" type="button">Origin</button>
       <button class="tab" role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="false" tabindex="-1" type="button">Mains</button>
       <button class="tab" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" tabindex="-1" type="button">Drinks</button>
       <button class="tab" role="tab" id="tab-desserts" aria-controls="panel-desserts" aria-selected="false" tabindex="-1" type="button">Desserts</button>
@@ -596,16 +661,16 @@ body::before{
 
 <main class="shell panels">
 
-  <section class="panel" id="panel-theme" role="tabpanel" aria-labelledby="tab-theme" tabindex="0">
+  <section class="panel" id="panel-origin" role="tabpanel" aria-labelledby="tab-origin" tabindex="0">
     <div class="panel-head">
-      <p class="eyebrow">07-24-2026</p>
+      <p class="eyebrow">POKER NIGHT</p>
       <h1 class="panel-title">A one-night kitchen</h1>
       <span class="frame-mark" aria-hidden="true"></span>
     </div>
     <div class="prose">
       <p class="lede">Hwatu are Korean flower cards, played close and late into the night. Tonight's table borrows their spirit: a spread built to be grazed slowly, between hands, as guests arrive on their own time.</p>
-      <p></p>Korean cooking calls this <em>jeongseong</em>: the care folded in ahead of time so that, when the room fills, the host can simply sit down.</p>
-      <p>Braised, roasted, simmered low. Spiced where it counts, sweet only where it earns it. Pull up a chair: the kitchen is closed, the evening is open for poker and more.</p>
+      <p>Korean cooking calls this <em>jeongseong</em>: the care folded in ahead of time so that, when the room fills, the host can simply sit down.</p>
+      <p>Pull up a chair: the kitchen is closed, the evening is open for poker and more.</p>
     </div>
   </section>
 
@@ -628,7 +693,7 @@ body::before{
         <span class="dish-kr">감자조림</span>
         <span class="dish-name">Gamja Jorim</span>
         <span class="dish-en">Soy-Braised Potatoes &amp; Carrots</span>
-        <span class="dish-note">Glazed dark and glossy, sweeter than the rest by design.</span>
+        <span class="dish-note">Glazed dark, glossy and sweet.</span>
         <span class="dish-ing">Baby potato · Carrot · Soy · Garlic · Sesame</span>
       </li>
       <li class="dish">
@@ -649,28 +714,16 @@ body::before{
         <span class="dish-kr">콘치즈</span>
         <span class="dish-name">Kon-chijeu</span>
         <span class="dish-en">Corn &amp; Melted Mozzarella</span>
-        <span class="dish-note">The one everyone reaches for. Served hot, always.</span>
+        <span class="dish-note">Served hot, always.</span>
         <span class="dish-ing">Sweet corn · Mozzarella · Scallion</span>
-      </li>
-      <li class="dish">
-        <span class="dish-kr">파전</span>
-        <span class="dish-name">Pajeon</span>
-        <span class="dish-en">Scallion Pancake</span>
-        <span class="dish-note">What's not to like?</span>
-        <span class="dish-ing">Scallion · Golden batter</span>
-      </li>
-      <li class="dish">
-        <span class="dish-kr">야채춘권</span>
-        <span class="dish-name">Yachae-chungwon</span>
-        <span class="dish-en">Crisp Vegetable Spring Rolls</span>
-        <span class="dish-note">Crisped just before the first hand.</span>
-        <span class="dish-ing">Cabbage · Carrot · Shiitake · Glass noodle · Sesame</span>
       </li>
     </ul>
 
     <div class="graze">
       <p class="graze-label">To Graze</p>
-      <p class="graze-list">Honey-roasted peanuts · Tempeh chips · Roasted seasoned shiitake · Seaweed snacks · Kimchi</p>
+      <span class="graze-mark" aria-hidden="true"></span>
+
+      <p class="graze-list">Scallion pancakes · Vegetable spring rolls · Honey-roasted peanuts · Tempeh chips · Roasted seasoned shiitake · Seaweed snacks · Kimchi</p>
     </div>
   </section>
 
