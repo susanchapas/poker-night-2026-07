@@ -41,6 +41,10 @@ Sweet corn · Mozzarella · Scallion
 *Cut into wedges, made for dipping into the stew.*
 Scallion · Golden batter
 
+**야채춘권 · Yachae-chungwon** — Crisp Vegetable Spring Rolls
+*Rolled the day before, crisped just before the first hand.*
+Cabbage · Carrot · Shiitake · Glass noodle · Sesame
+
 **To Graze**
 Honey-roasted peanuts · Tempeh chips · Roasted seasoned shiitake · Seaweed snacks · Kimchi
 
