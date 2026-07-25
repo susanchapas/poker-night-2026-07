@@ -141,7 +141,7 @@ body::before{
   animation:vine-in 2s cubic-bezier(.22,1,.36,1) .25s forwards;
 }
 
-@keyframes vine-in{to{opacity:var(--ink)}}
+@keyframes vine-in{to{opacity:.5}}
 
 /* Narrow enough that the copy sits right on top of it: pull the
    ink back to a watermark. */
@@ -295,6 +295,30 @@ body::before{
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   transition:color .3s ease;
+}
+
+.suit{
+  color:var(--accent-text);
+  font-size:1.35em;
+  letter-spacing:0;
+  vertical-align:-.07em;
+}
+
+.tab-sep{
+  margin:0 .42em 0 .3em;
+  letter-spacing:0;
+  opacity:.4;
+}
+
+/* Four suits plus four labels is a lot for a narrow phone — buy
+   the room back from the tracking rather than let the row scroll. */
+@media (max-width:26rem){
+  .tab{
+    letter-spacing:.13em;
+    text-indent:.13em;
+  }
+  .tab-sep{margin:0 .28em 0 .2em}
+  .suit{font-size:1.25em}
 }
 
 .tab:hover{color:var(--type-dim)}
@@ -737,10 +761,10 @@ body::before{
     <p class="tagline">A Korean supper for six, served the way the cards fall.</p>
 
     <div class="tabs" role="tablist" aria-label="Menu sections">
-      <button class="tab" role="tab" id="tab-origin" aria-controls="panel-origin" aria-selected="true" type="button">Origin</button>
-      <button class="tab" role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="false" tabindex="-1" type="button">Mains</button>
-      <button class="tab" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" tabindex="-1" type="button">Drinks</button>
-      <button class="tab" role="tab" id="tab-desserts" aria-controls="panel-desserts" aria-selected="false" tabindex="-1" type="button">Desserts</button>
+      <button class="tab" role="tab" id="tab-origin" aria-controls="panel-origin" aria-selected="true" type="button"><span class="suit" aria-hidden="true">&#9829;&#65038;</span><span class="tab-sep" aria-hidden="true">|</span>Origin</button>
+      <button class="tab" role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="false" tabindex="-1" type="button"><span class="suit" aria-hidden="true">&#9824;&#65038;</span><span class="tab-sep" aria-hidden="true">|</span>Mains</button>
+      <button class="tab" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" tabindex="-1" type="button"><span class="suit" aria-hidden="true">&#9827;&#65038;</span><span class="tab-sep" aria-hidden="true">|</span>Drinks</button>
+      <button class="tab" role="tab" id="tab-desserts" aria-controls="panel-desserts" aria-selected="false" tabindex="-1" type="button"><span class="suit" aria-hidden="true">&#9830;&#65038;</span><span class="tab-sep" aria-hidden="true">|</span>Desserts</button>
       <span class="tab-underline" id="underline" aria-hidden="true"></span>
     </div>
   </div>
